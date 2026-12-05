@@ -1,55 +1,22 @@
+#include "marker.h"
+
 #include <algorithm>
 #include <iostream>
 #include <print>
-#include <string>
 #include <string_view>
 
-template <typename iterator>
-class circulator
+int main()
 {
-private:
-    iterator it, begin, end;
-    unsigned increments = 0;
+    constexpr const std::string_view moving_pattern = "roygbv";
 
-public:
-    circulator(iterator&& ibegin, iterator&& iend)
-        : it(ibegin)
-        , begin(ibegin)
-        , end(iend)
-    {
-    }
+    std::string program;
+    std::cin >> program;
 
-    unsigned distance_traveled() const
-    {
-        return increments;
-    }
-
-    auto operator*() const
-    {
-        return *it;
-    }
-
-    auto operator++()
-    {
-        // Trace the covered distance
-        ++increments;
-        ++it;
-        if (it == end) {
-            // Loop back to begin on end
-            it = begin;
-        }
-        return it;
-    }
-};
-
-unsigned execute_longest(std::string&& program)
-{
-    constexpr std::string_view moving_pattern = "roygbv";
-
+    // O ( N * log N )
     std::sort(program.begin(), program.end(),
         [&moving_pattern](const char a, const char b)
         {
-            // Find iterator to the character in the pattern.
+            // Find iterator to the color in the pattern.
             // Exclude the first character (initial position) so that it returns end() in that case
             const auto apos = std::find(moving_pattern.cbegin() + 1, moving_pattern.cend(), a);
             const auto bpos = std::find(moving_pattern.cbegin() + 1, moving_pattern.cend(), b);
@@ -58,22 +25,15 @@ unsigned execute_longest(std::string&& program)
             // Since the first character will get end() it will be the first sorted
             return apos > bpos;
         });
-    // std::println("{}", program);
 
-    auto marker = circulator(moving_pattern.cbegin(), moving_pattern.cend());
-    for (char c : program) {
-        // Go to next waypoint, check if that's the right color. If not, go to the next and repeat
-        for (++marker; *marker != c; ++marker) {}
+    Marker marker{std::move(moving_pattern)};
+    // O ( N )
+    for (char color : program) {
+        // O ( 6 )
+        marker.travel_to(color);
     }
 
-    return marker.distance_traveled();
-}
-
-int main()
-{
-    std::string program;
-    std::cin >> program;
-    std::println("{}", execute_longest(std::move(program)));
+    std::println("{}", marker.traveled_distance());
 
     return 0;
 }
