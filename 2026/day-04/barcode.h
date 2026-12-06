@@ -30,10 +30,10 @@ constexpr std::string reprint(const std::string_view barcode, const std::size_t 
     }
 
     std::string pattern{barcode.substr(0, pattern_size)};
-    for (std::size_t idx = 0; idx < pattern.size(); ++idx) {
-        auto& color = pattern[idx];
-        for (std::size_t rep = 0; idx + (pattern.size() * rep) < barcode.size(); ++rep) {
-            const auto c = barcode[idx + (pattern.size() * rep)];
+    for (std::size_t pidx = 0; pidx < pattern.size(); ++pidx) {
+        auto& color = pattern[pidx];
+        for (std::size_t rep = 0, idx; (idx = pidx + (pattern.size() * rep)) < barcode.size(); ++rep) {
+            const auto c = barcode[idx];
             if (c == '?') {
                 // Anything is ok in this position
                 continue;

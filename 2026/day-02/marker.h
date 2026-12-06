@@ -26,7 +26,7 @@ public:
     {
         // O ( moving_pattern.size() )
         // Still pretty fast since the moving pattern is 6 characters, basically constant time
-        const auto next_waypoint = std::find(moving_pattern.cbegin(), moving_pattern.cend(), color);
+        const auto next_waypoint = std::ranges::find(moving_pattern, color);
         if (next_waypoint == moving_pattern.end()) {
             // Don't move if color is not in the pattern
             return;

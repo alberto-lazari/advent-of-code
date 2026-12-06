@@ -13,13 +13,12 @@ int main()
     std::cin >> program;
 
     // O ( N * log N )
-    std::sort(program.begin(), program.end(),
-        [&moving_pattern](const char a, const char b)
+    std::ranges::sort(program, [&moving_pattern](const char a, const char b)
         {
             // Find iterator to the color in the pattern.
             // Exclude the first character (initial position) so that it returns end() in that case
-            const auto apos = std::find(moving_pattern.cbegin() + 1, moving_pattern.cend(), a);
-            const auto bpos = std::find(moving_pattern.cbegin() + 1, moving_pattern.cend(), b);
+            const auto apos = std::ranges::find(moving_pattern.substr(1), a);
+            const auto bpos = std::ranges::find(moving_pattern.substr(1), b);
 
             // Sort characters that are further in the pattern first.
             // Since the first character will get end() it will be the first sorted

@@ -18,8 +18,8 @@ private:
 
 public:
     constexpr TreesMap(const std::string_view grid)
-        : columns_number(std::find(grid.cbegin(), grid.cend(), '\n') - grid.cbegin())
-        , rows_number((grid.size() - columns_number) / columns_number)
+        : columns_number(std::ranges::find(grid, '\n') - grid.cbegin())
+        , rows_number((grid.size() - std::ranges::count_if(grid, ::isspace)) / columns_number)
     {
         flattened_map.reserve(rows_number * columns_number);
         for (const auto c : grid) {

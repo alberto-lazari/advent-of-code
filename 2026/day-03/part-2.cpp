@@ -1,9 +1,9 @@
 #include "trees_map.h"
 
+#include <algorithm>
 #include <iostream>
 #include <iterator>
 #include <print>
-#include <ranges>
 #include <string>
 
 struct Vec2 {
@@ -12,15 +12,15 @@ struct Vec2 {
 
 void print_square(const Vec2& A, const Vec2& B, const Vec2& C, const Vec2& D)
 {
-    const auto max_x = std::max({ A.x, B.x, C.x, D.x });
-    const auto max_y = std::max({ A.y, B.y, C.y, D.y });
+    const Vec2 vertices[] = { A, B, C, D };
+    const auto max_x = std::ranges::max(vertices, {}, &Vec2::x).x;
 
     for (std::size_t x = 0; x <= max_x; ++x) {
         std::cerr << x;
     }
     std::cerr << '\n';
 
-    for (std::size_t y = 0; y <= max_y; ++y) {
+    for (std::size_t y = 0; y <= std::ranges::max(vertices, {}, &Vec2::y).y; ++y) {
         for (std::size_t x = 0; x <= max_x; ++x) {
             std::cerr << (
                 x == A.x && y == A.y ? 'A' :
