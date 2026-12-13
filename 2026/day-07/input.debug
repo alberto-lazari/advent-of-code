@@ -6,3 +6,24 @@ G is +0,-0 from H
 SHOVEL is between F and C
 F is at 9960,13817
 D is between E and B
+P is at 12000,15000
+K is +13,-7 from U
+L is -13,+7 from V
+P is between K and L
+W is +25,-11 from U
+Z is -25,+11 from V
+R is between W and Z
+X is between K and L
+X is between W and Z
+M is between K and L
+N is +40,+20 from M
+O is -40,-20 from M
+Q is between N and O
+S is +0,+0 from Q
+T is between P and R
+AA is at 15000,16000
+BB is +100,-50 from AA
+CC is -100,+50 from AA
+DD is between BB and CC
+EE is between DD and P
+FF is +0,+0 from EE
